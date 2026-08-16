@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobConnect - Job Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Job<span>Connect</span></div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#jobs">Jobs</a>
+            <a href="#post-job">Post a Job</a>
+            <a href="#tracker">My Applications</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#" id="loginBtn" class="login-btn">Login</a>
+        </nav>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Find Your <span>Dream Job</span></h1>
+            <p>Connect talented job seekers with trusted employers and discover the right opportunity for your career.</p>
+            <div class="hero-buttons">
+                <a href="#jobs" class="primary-btn">Find Jobs</a>
+                <a href="#post-job" class="secondary-btn">Post a Job</a>
+            </div>
+        </div>
+    </section>
+    <section class="jobs-section" id="jobs">
+        <h2>Latest Job Opportunities</h2>
+        <p class="section-subtitle">Explore jobs posted by employers</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search jobs, companies or locations...">
+            <button id="searchBtn">Search</button>
+        </div>
+        <div class="job-filters">
+            <select id="locationFilter">
+                <option value="">All Locations</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Pune">Pune</option>
+                <option value="Mumbai">Mumbai</option>
+            </select>
+            <select id="jobTypeFilter">
+                <option value="">All Job Types</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Internship">Internship</option>
+            </select>
+            <select id="workModeFilter">
+                <option value="">All Work Modes</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+            </select>
+        </div>
+        <div class="job-container" id="jobContainer">
+            <div class="job-card" data-location="Hyderabad" data-type="Full-time" data-mode="Hybrid">
+                <h3>Frontend Developer</h3>
+                <p class="company">Tech Solutions</p>
+                <p>📍 Hyderabad</p>
+                <p>💼 Full-time</p>
+                <p>🏢 Hybrid</p>
+                <p>Build responsive and interactive web applications using HTML, CSS and JavaScript.</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card" data-location="Bengaluru" data-type="Full-time" data-mode="On-site">
+                <h3>Java Developer</h3>
+                <p class="company">Software Technologies</p>
+                <p>📍 Bengaluru</p>
+                <p>💼 Full-time</p>
+                <p>🏢 On-site</p>
+                <p>Develop backend applications using Java, Spring Boot and SQL.</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card" data-location="Hyderabad" data-type="Internship" data-mode="Remote">
+                <h3>Full Stack Developer Intern</h3>
+                <p class="company">Digital Solutions</p>
+                <p>📍 Hyderabad</p>
+                <p>💼 Internship</p>
+                <p>🌐 Remote</p>
+                <p>Work with frontend and backend technologies to build complete web applications.</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+    </section>
+    <section class="post-job-section" id="post-job">
+        <h2>Post a Job</h2>
+        <p class="section-subtitle">Find the right candidate for your organization</p>
+        <div class="post-job-container">
+            <form id="postJobForm">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="Example: Frontend Developer" required>
+                </div>
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" placeholder="Example: ABC Technologies" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobRole">Role / Position</label>
+                    <input type="text" id="jobRole" placeholder="Example: Software Engineer" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobLocation">Location</label>
+                    <input type="text" id="jobLocation" placeholder="Example: Hyderabad" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobType">Job Type</label>
+                    <select id="jobType" required>
+                        <option value="">Select Job Type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="workMode">Work Mode</label>
+                    <select id="workMode" required>
+                        <option value="">Select Work Mode</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="On-site">On-site</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Experience</label>
+                    <input type="text" id="experience" placeholder="Example: 0-2 years" required>
+                </div>
+                <div class="form-group">
+                    <label for="salary">Salary / CTC</label>
+                    <input type="text" id="salary" placeholder="Example: ₹5 - ₹8 LPA" required>
+                </div>
+                <div class="form-group">
+                    <label for="postedDate">Posted Date</label>
+                    <input type="date" id="postedDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="deadline">Application Deadline</label>
+                    <input type="date" id="deadline" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="skills">Skills Required</label>
+                    <input type="text" id="skills" placeholder="Example: HTML, CSS, JavaScript, React" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="jobDescription">Job Description</label>
+                    <textarea id="jobDescription" rows="5" placeholder="Enter complete job description..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="applicationStatus">Job Status</label>
+                    <select id="applicationStatus">
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="employerName">Employer Name</label>
+                    <input type="text" id="employerName" placeholder="Enter employer name" required>
+                </div>
+                <div class="form-submit">
+                    <button type="submit" class="primary-btn">Post Job</button>
+                </div>
+                <p id="postJobMessage" class="form-message"></p>
+            </form>
+        </div>
+    </section>
+    <section class="tracker-section" id="tracker">
+        <div class="tracker-container">
+            <h2>📋 My Job Applications</h2>
+            <p class="section-subtitle">Track and manage the jobs you have applied for</p>
+            <div class="tracker-stats">
+                <div class="tracker-stat">
+                    <span>Total Applications</span>
+                    <strong id="totalApplications">0</strong>
+                </div>
+                <div class="tracker-stat">
+                    <span>Applied</span>
+                    <strong id="appliedCount">0</strong>
+                </div>
+                <div class="tracker-stat">
+                    <span>Interview</span>
+                    <strong id="interviewCount">0</strong>
+                </div>
+                <div class="tracker-stat">
+                    <span>Selected</span>
+                    <strong id="selectedCount">0</strong>
+                </div>
+                <div class="tracker-stat">
+                    <span>Rejected</span>
+                    <strong id="rejectedCount">0</strong>
+                </div>
+            </div>
+            <div class="tracker-controls">
+                <input type="text" id="applicationSearch" placeholder="🔎 Search company or job title...">
+                <select id="applicationFilter">
+                    <option value="">All Status</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+            <div class="application-container" id="applicationContainer">
+                <div class="no-applications" id="noApplications">
+                    <h3>📭 No Applications Yet</h3>
+                    <p>Click "Apply Now" on a job to add it to your application tracker.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="about-section" id="about">
+        <h2>About JobConnect</h2>
+        <p class="section-subtitle">Everything you need to manage your job search</p>
+        <div class="about-content">
+            <div class="about-card">
+                <h3>🔎 Find Jobs</h3>
+                <p>Search for job opportunities using keywords, company names and locations.</p>
+            </div>
+            <div class="about-card">
+                <h3>🎯 Filter Jobs</h3>
+                <p>Filter available jobs by location, job type and work mode such as Remote, Hybrid or On-site.</p>
+            </div>
+            <div class="about-card">
+                <h3>📝 Apply for Jobs</h3>
+                <p>Click Apply Now on a job opportunity. Your application is automatically added to your personal application tracker.</p>
+            </div>
+            <div class="about-card">
+                <h3>📋 Track Applications</h3>
+                <p>View all your applications in one place and track whether they are Applied, Interview, Selected or Rejected.</p>
+            </div>
+            <div class="about-card">
+                <h3>✏️ Edit & Delete</h3>
+                <p>Update application information or remove applications that are no longer relevant.</p>
+            </div>
+            <div class="about-card">
+                <h3>📊 Application Statistics</h3>
+                <p>View total applications and status-wise statistics to understand your job search progress.</p>
+            </div>
+            <div class="about-card">
+                <h3>🏢 Post Jobs</h3>
+                <p>Employers can post job opportunities by providing details such as company, role, location, salary and skills.</p>
+            </div>
+            <div class="about-card">
+                <h3>🔐 Login & Register</h3>
+                <p>Users can register and login as Job Seekers or Employers to access the appropriate features.</p>
+            </div>
+        </div>
+    </section>
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2>Contact Us</h2>
+            <p class="section-subtitle">Have questions or need assistance? Get in touch with the JobConnect team.</p>
+            <div class="contact-details">
+                <div class="contact-card">
+                    <h3>📧 Email</h3>
+                    <p>support@jobconnect.example</p>
+                </div>
+                <div class="contact-card">
+                    <h3>🌐 Website</h3>
+                    <p>www.jobconnect.example</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📞 Phone</h3>
+                    <p>+91 98765 43210</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📍 Office</h3>
+                    <p>Hyderabad, Telangana, India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <button class="close-btn" id="loginClose">×</button>
+            <h2>Welcome Back</h2>
+            <p class="login-subtitle">Login to your JobConnect account</p>
+            <div class="role-selection">
+                <p>Login as:</p>
+                <div class="role-buttons">
+                    <button class="role-btn active" data-role="jobseeker">👤 Job Seeker</button>
+                    <button class="role-btn" data-role="employer">🏢 Employer</button>
+                </div>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="login-submit">Login</button>
+            </form>
+            <p id="loginMessage" class="login-message"></p>
+            <p class="register-text">Don't have an account? <a href="#" id="registerLink">Register</a></p>
+        </div>
+    </div>
+    <div class="register-modal" id="registerModal">
+        <div class="register-box">
+            <button class="close-btn" id="registerClose">×</button>
+            <h2>Create Account</h2>
+            <p class="login-subtitle">Join JobConnect today</p>
+            <div class="role-selection">
+                <p>Register as:</p>
+                <div class="role-buttons">
+                    <button class="register-role active" data-role="jobseeker">👤 Job Seeker</button>
+                    <button class="register-role" data-role="employer">🏢 Employer</button>
+                </div>
+            </div>
+            <form id="registerForm">
+                <div class="input-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="login-submit">Create Account</button>
+            </form>
+            <p id="registerMessage" class="login-message"></p>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <h3>Job<span>Connect</span></h3>
+            <p>Connecting talent with opportunity.</p>
+        </div>
+        <p class="copyright">© 2026 JobConnect. All Rights Reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
